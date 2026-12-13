@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seguimiento de Pedido — Mercado La Esquina</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'promo-orange': '#EA6B19',
+        'promo-tint': '#FFEDE6',
+        'fresh-tint': '#E8F4E7',
+        'success': '#167943',
+        'on-success': '#FFFFFF',
+        'light-primary': '#005E31',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#167943',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#9E4200',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCB',
+        'light-on-secondary-container': '#552000',
+        'light-tertiary': '#8B3440',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F8FAF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F1',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E7E9E6',
+        'light-surface-container-highest': '#E1E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DAE6D9',
+        'light-on-surface-variant': '#3F4940',
+        'light-outline': '#6F7A6F',
+        'light-outline-variant': '#BECABD',
+        'dark-primary': '#7FDA99',
+        'dark-on-primary': '#00391B',
+        'dark-primary-container': '#167943',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB691',
+        'dark-on-secondary': '#552000',
+        'dark-secondary-container': '#9E4200',
+        'dark-on-secondary-container': '#FFDBCB',
+        'dark-tertiary': '#FFB2B8',
+        'dark-on-tertiary': '#5F1221',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E1E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#323534',
+        'dark-on-surface': '#E1E3E0',
+        'dark-surface-variant': '#3F4940',
+        'dark-on-surface-variant': '#BECABD',
+        'dark-outline': '#889488',
+        'dark-outline-variant': '#3F4940',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Mulish:wght@700;800&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md md:max-w-5xl mx-auto bg-light-surface flex flex-col pb-24 md:pb-12" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant/40 px-page-margin md:px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Mis pedidos</h1>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Pedido #ML-1042</span>
+      </div>
+      <nav aria-label="Navegación de escritorio" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="../1._inicio_mercado_la_esquina/code.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Inicio</a>
+        <a href="../2._categor_as/code.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Categorías</a>
+        <a href="../6._seguimiento_de_pedido/code.html" aria-current="page" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">Mis pedidos</a>
+        <a href="../8._perfil/code.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Perfil</a>
+      </nav>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../4._carrito/code.html" class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-fresh-tint border border-light-primary/30 text-light-primary font-label text-label-md hover:bg-light-surface-variant">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span>
+          <span data-design-text-token="label-md" class="tabular-nums">Carrito (3)</span>
+        </a>
+        <a href="../7._notificaciones/code.html" aria-label="Notificaciones" class="relative w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 flex items-center justify-center text-light-on-surface hover:border-light-primary">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-promo-orange border-2 border-light-surface-container-lowest"></span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin md:px-gutter-xl pt-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
+
+      <div class="md:col-span-5 flex flex-col gap-gutter-lg">
+        <!-- Confirmación Banner -->
+        <section class="bg-fresh-tint border border-light-primary/25 rounded-lg p-gutter-lg flex items-center gap-gutter-md">
+          <div class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">delivery_dining</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">¡Pedido confirmado!</span>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Llega hoy entre 18:00 y 19:30 hs</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Av. Córdoba 4185, Piso 4 B</p>
+          </div>
+        </section>
+
+        <!-- Detalle resumido -->
+        <section class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Detalle del pedido #ML-1042</h3>
+            <span data-design-text-token="title-sm" class="font-headline text-title-sm text-light-primary tabular-nums">$ 10.640</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">1 kg Tomate redondo · 200g Jamón cocido natural · 1 un. Yerba mate suave 1 kg</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pagado con Mercado Pago</p>
+        </section>
+      </div>
+
+      <!-- Estado del pedido en 4 pasos -->
+      <section aria-labelledby="estado-heading" class="md:col-span-7 bg-light-surface-container-lowest rounded-md border border-light-outline-variant/50 p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <h2 id="estado-heading" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Estado del pedido</h2>
+          <span data-design-text-token="label-md" class="px-gutter-sm py-0.5 rounded-full bg-promo-tint text-light-secondary font-label text-label-md">En camino</span>
+        </div>
+
+        <ol class="flex flex-col gap-gutter-lg relative">
+          <!-- Paso 1: Recibido -->
+          <li class="flex items-start gap-gutter-md">
+            <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+            </div>
+            <div class="flex-1 flex flex-col">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Recibido</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">17:42 hs</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Recibimos tu compra en Mercado La Esquina.</p>
+            </div>
+          </li>
+
+          <!-- Paso 2: Preparando -->
+          <li class="flex items-start gap-gutter-md">
+            <div class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+            </div>
+            <div class="flex-1 flex flex-col">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Preparando</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">17:50 hs</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Seleccionamos tus verduras y feteamos tu jamón.</p>
+            </div>
+          </li>
+
+          <!-- Paso 3: Listo para retirar / En camino (Activo) -->
+          <li class="flex items-start gap-gutter-md">
+            <div class="w-8 h-8 rounded-full bg-promo-orange text-light-on-primary flex items-center justify-center shrink-0 ring-4 ring-promo-tint">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
+            </div>
+            <div class="flex-1 flex flex-col">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary">En camino / Listo para retirar</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">18:10 hs</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Nuestro repartidor salió hacia tu domicilio.</p>
+            </div>
+          </li>
+
+          <!-- Paso 4: Entregado -->
+          <li class="flex items-start gap-gutter-md">
+            <div class="w-8 h-8 rounded-full bg-light-surface-container border border-light-outline-variant text-light-on-surface-variant flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+            </div>
+            <div class="flex-1 flex flex-col">
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface-variant">Entregado</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Te avisamos apenas llegue a tu puerta.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Shell (Mobile) -->
+    <nav aria-label="Navegación principal" class="md:hidden fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-gutter-sm py-gutter-sm">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../1._inicio_mercado_la_esquina/code.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="../2._categor_as/code.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Categorías</span>
+          </a>
+        </li>
+        <li>
+          <a href="../4._carrito/code.html" class="relative flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_cart</span>
+            <span data-design-text-token="label-sm" class="absolute top-0 right-3 min-w-4 h-4 px-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Carrito</span>
+          </a>
+        </li>
+        <li>
+          <a href="../6._seguimiento_de_pedido/code.html" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 text-light-primary">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Mis pedidos</span>
+          </a>
+        </li>
+        <li>
+          <a href="../8._perfil/code.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Perfil</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+
+</body></html>

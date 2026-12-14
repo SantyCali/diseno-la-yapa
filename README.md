@@ -1,4 +1,4 @@
-# La Yapa — Mercado La Esquina (diseño web)
+# La Yapa — Tu Parada Diaria (diseño web)
 
 Diseño de una PWA de almacén de barrio hecho en Google Stitch, exportado a HTML y adaptado para web en PC y celular.
 

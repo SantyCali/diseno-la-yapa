@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="es"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inicio — Mercado La Esquina</title>
+  <title>Inicio — La Yapa</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -138,6 +138,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Carrusel de ofertas: la barrita del puntito activo se llena mientras corre el tiempo */
+    @keyframes promo-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .promo-dot-fill { transform: scaleX(0); transform-origin: left center; }
+    .promo-dot[aria-current="true"] .promo-dot-fill { animation: promo-fill var(--promo-delay, 5s) linear forwards; }
+    #promo-carousel.is-paused .promo-dot-fill { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) {
+      #promo-track { scroll-behavior: auto; }
+      .promo-dot[aria-current="true"] .promo-dot-fill { animation: none; transform: scaleX(1); }
+    }
   </style>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
@@ -151,7 +161,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
           </div>
           <div class="flex flex-col">
-            <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-tight">Mercado La Esquina</h1>
+            <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-tight">La Yapa</h1>
             <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-1">
               <span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">location_on</span>
               Av. Córdoba 4185 · Entrega en 30 min
@@ -192,32 +202,84 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Main Content -->
     <main class="flex-1 flex flex-col gap-section px-page-margin md:px-gutter-xl pt-gutter-lg">
 
-      <!-- Banner Carrusel de Promos -->
-      <section aria-label="Promociones destacadas" class="flex flex-col gap-gutter-sm">
-        <div class="flex md:grid md:grid-cols-2 overflow-x-auto md:overflow-visible snap-x snap-mandatory gap-gutter-md no-scrollbar">
-          <!-- Slide 1 -->
-          <article class="snap-center shrink-0 w-full relative rounded-lg overflow-hidden bg-light-primary text-light-on-primary shadow-sm min-h-[168px] flex items-center">
-            <img src="../img/layapa_foto_01.jpg" alt="Verduras y frutas frescas de estación" class="absolute inset-0 w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-r from-light-primary via-light-primary/85 to-light-primary/20"></div>
-            <div class="relative z-10 p-gutter-xl max-w-[75%] flex flex-col items-start gap-gutter-sm">
-              <span data-design-text-token="label-sm" class="px-gutter-sm py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">SOLO ESTA SEMANA</span>
-              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary text-balance">25% OFF en Verdulería de estación</h2>
+      <!-- Carrusel de ofertas destacadas: pasa solo cada 5 s, se desliza con el dedo,
+           se pausa con el mouse encima y tiene puntitos, flechas y botón de pausa -->
+      <section id="promo-carousel" aria-roledescription="carrusel" aria-label="Ofertas destacadas" class="flex flex-col gap-gutter-sm" style="--promo-delay: 5s">
+        <div id="promo-track" class="flex overflow-x-auto snap-x snap-mandatory no-scrollbar rounded-lg shadow-sm scroll-smooth">
+          <!-- Oferta 1: Verdulería -->
+          <article role="group" aria-roledescription="oferta" aria-label="Oferta 1 de 3" class="promo-slide snap-start shrink-0 w-full relative overflow-hidden bg-light-primary text-light-on-primary min-h-[196px] md:min-h-[224px] flex items-center">
+            <img src="../img/layapa_foto_01.jpg" alt="Verduras y frutas frescas de estación" class="absolute inset-y-0 right-0 w-full md:w-3/5 h-full object-cover md:[mask-image:linear-gradient(to_right,transparent,#000_45%)]">
+            <div class="absolute inset-0 bg-gradient-to-r from-light-primary from-30% via-light-primary/80 to-light-primary/10"></div>
+            <div class="relative z-10 p-gutter-xl max-w-[72%] md:max-w-[46%] flex flex-col items-start gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-promo-orange text-light-on-secondary font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>SOLO ESTA SEMANA
+              </span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md md:text-headline-lg text-light-on-primary text-balance">25% OFF en Verdulería de estación</h2>
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/90">Retiro gratis en el local o envío en el día.</p>
+              <a href="../2._categor_as/code.html" data-design-text-token="label-md" class="mt-gutter-xs inline-flex items-center gap-1 pl-gutter-md pr-gutter-sm py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md hover:bg-fresh-tint active:scale-95 transition duration-state-change">
+                Ver verdulería<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
             </div>
           </article>
-          <!-- Slide 2 -->
-          <article class="snap-center shrink-0 w-full relative rounded-lg overflow-hidden bg-light-secondary text-light-on-secondary shadow-sm min-h-[168px] flex items-center">
-            <div class="p-gutter-xl flex flex-col items-start gap-gutter-sm">
-              <span data-design-text-token="label-sm" class="px-gutter-sm py-1 rounded-full bg-light-surface-container-lowest text-light-secondary font-label text-label-sm">PICADA DEL FINDE</span>
-              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-secondary text-balance">Combo Jamón + Queso Tybo</h2>
-              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary/90">200g de cada uno feteado en el momento a $ 5.400.</p>
+
+          <!-- Oferta 2: Fiambrería (ahora con foto y precio destacado) -->
+          <article role="group" aria-roledescription="oferta" aria-label="Oferta 2 de 3" class="promo-slide snap-start shrink-0 w-full relative overflow-hidden bg-light-secondary text-light-on-secondary min-h-[196px] md:min-h-[224px] flex items-center">
+            <img src="../img/layapa_foto_06.jpg" alt="Queso Tybo feteado en tabla" class="absolute right-gutter-lg md:right-gutter-xl top-1/2 -translate-y-1/2 w-24 h-24 md:w-44 md:h-44 rounded-lg object-cover bg-light-surface-container-lowest shadow-lg ring-4 ring-light-surface-container-lowest/25 rotate-3">
+            <div class="relative z-10 p-gutter-xl pr-32 md:pr-60 flex flex-col items-start gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface-container-lowest text-light-secondary font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">celebration</span>PICADA DEL FINDE
+              </span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md md:text-headline-lg text-light-on-secondary text-balance">Combo Jamón + Queso Tybo</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary/90">200 g de cada uno, feteado en el momento.</p>
+              <div class="mt-gutter-xs flex flex-wrap items-center gap-gutter-md">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-secondary tabular-nums">$ 5.400</span>
+                <button type="button" onclick="incrementCart()" data-design-text-token="label-md" class="inline-flex items-center gap-1 pl-gutter-sm pr-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-secondary font-label text-label-md hover:bg-promo-tint active:scale-95 transition duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>Lo quiero
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Oferta 3: Almacén -->
+          <article role="group" aria-roledescription="oferta" aria-label="Oferta 3 de 3" class="promo-slide snap-start shrink-0 w-full relative overflow-hidden bg-light-tertiary text-light-on-tertiary min-h-[196px] md:min-h-[224px] flex items-center">
+            <img src="../img/layapa_foto_04.jpg" alt="Paquete de yerba mate de 1 kg junto a un mate" class="absolute right-gutter-lg md:right-gutter-xl top-1/2 -translate-y-1/2 w-24 h-24 md:w-44 md:h-44 rounded-lg object-cover bg-light-surface-container-lowest shadow-lg ring-4 ring-light-surface-container-lowest/25 rotate-3">
+            <div class="relative z-10 p-gutter-xl pr-32 md:pr-60 flex flex-col items-start gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface-container-lowest text-light-tertiary font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">local_cafe</span>MATEADA
+              </span>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md md:text-headline-lg text-light-on-tertiary text-balance">Segunda yerba al 50%</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-tertiary/90">Yerba mate suave 1 kg: llevando 2, la segunda te sale $ 2.125.</p>
+              <a href="../3._detalle_de_producto/code.html" data-design-text-token="label-md" class="mt-gutter-xs inline-flex items-center gap-1 pl-gutter-md pr-gutter-sm py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-tertiary font-label text-label-md hover:bg-light-surface-container-low active:scale-95 transition duration-state-change">
+                Ver yerba<span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
             </div>
           </article>
         </div>
-        <div class="flex md:hidden items-center justify-center gap-1.5" aria-hidden="true">
-          <span class="w-5 h-1.5 rounded-full bg-light-primary"></span>
-          <span class="w-1.5 h-1.5 rounded-full bg-light-outline-variant"></span>
-          <span class="w-1.5 h-1.5 rounded-full bg-light-outline-variant"></span>
+
+        <!-- Controles: puntitos (con barrita de tiempo) + pausa + flechas -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-1" role="group" aria-label="Elegir oferta">
+            <button type="button" data-promo-dot="0" aria-label="Ver oferta 1" aria-current="true" class="promo-dot group/dot py-gutter-sm px-0.5">
+              <span class="block h-1.5 w-1.5 rounded-full bg-light-outline-variant overflow-hidden transition-all duration-surface-enter ease-surface-enter group-aria-[current=true]/dot:w-7"><span class="promo-dot-fill block h-full w-full bg-light-primary rounded-full"></span></span>
+            </button>
+            <button type="button" data-promo-dot="1" aria-label="Ver oferta 2" class="promo-dot group/dot py-gutter-sm px-0.5">
+              <span class="block h-1.5 w-1.5 rounded-full bg-light-outline-variant overflow-hidden transition-all duration-surface-enter ease-surface-enter group-aria-[current=true]/dot:w-7"><span class="promo-dot-fill block h-full w-full bg-light-primary rounded-full"></span></span>
+            </button>
+            <button type="button" data-promo-dot="2" aria-label="Ver oferta 3" class="promo-dot group/dot py-gutter-sm px-0.5">
+              <span class="block h-1.5 w-1.5 rounded-full bg-light-outline-variant overflow-hidden transition-all duration-surface-enter ease-surface-enter group-aria-[current=true]/dot:w-7"><span class="promo-dot-fill block h-full w-full bg-light-primary rounded-full"></span></span>
+            </button>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button type="button" id="promo-toggle" aria-label="Pausar ofertas" class="w-9 h-9 rounded-full flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container active:scale-95 transition duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pause</span>
+            </button>
+            <button type="button" id="promo-prev" aria-label="Oferta anterior" class="w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/80 flex items-center justify-center text-light-on-surface hover:border-light-primary hover:text-light-primary active:scale-95 transition duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
+            </button>
+            <button type="button" id="promo-next" aria-label="Oferta siguiente" class="w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/80 flex items-center justify-center text-light-on-surface hover:border-light-primary hover:text-light-primary active:scale-95 transition duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -430,6 +492,99 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const badge = document.getElementById('cart-badge');
       if (badge) badge.textContent = String(cartCount);
     }
+
+    // Carrusel de ofertas.
+    // Pasa solo: cuando la barrita del puntito activo termina de llenarse, salta a la siguiente.
+    // Se pausa con el mouse encima, al navegar con teclado, al tocarlo con el dedo,
+    // con el botón de pausa o si la pestaña no está a la vista.
+    (function () {
+      const root = document.getElementById('promo-carousel');
+      if (!root) return;
+      const track = document.getElementById('promo-track');
+      const slides = Array.from(track.querySelectorAll('.promo-slide'));
+      const dots = Array.from(root.querySelectorAll('[data-promo-dot]'));
+      const toggle = document.getElementById('promo-toggle');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let index = 0;
+      const pausedBy = { user: reduceMotion, hover: false, keyboard: false, touch: false, hidden: document.hidden };
+
+      function updatePause() {
+        const paused = Object.values(pausedBy).some(Boolean);
+        root.classList.toggle('is-paused', paused);
+        toggle.setAttribute('aria-label', pausedBy.user ? 'Reanudar ofertas' : 'Pausar ofertas');
+        toggle.setAttribute('aria-pressed', String(pausedBy.user));
+        toggle.firstElementChild.textContent = pausedBy.user ? 'play_arrow' : 'pause';
+      }
+
+      function render() {
+        dots.forEach(function (dot, i) {
+          const active = i === index;
+          dot.setAttribute('aria-current', active ? 'true' : 'false');
+          if (active) {
+            // Reinicia la barrita de tiempo del puntito activo
+            const fill = dot.querySelector('.promo-dot-fill');
+            fill.style.animation = 'none';
+            void fill.offsetWidth;
+            fill.style.animation = '';
+          }
+        });
+        // Solo la oferta visible se puede usar con teclado o lector de pantalla
+        slides.forEach(function (slide, i) { slide.inert = i !== index; });
+      }
+
+      function goTo(i) {
+        index = (i + slides.length) % slides.length;
+        track.scrollTo({ left: index * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+        render();
+      }
+
+      // Avance automático al terminar la barrita
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () { goTo(Number(dot.dataset.promoDot)); });
+        dot.querySelector('.promo-dot-fill').addEventListener('animationend', function () {
+          if (dot.getAttribute('aria-current') === 'true') goTo(index + 1);
+        });
+      });
+      document.getElementById('promo-prev').addEventListener('click', function () { goTo(index - 1); });
+      document.getElementById('promo-next').addEventListener('click', function () { goTo(index + 1); });
+      toggle.addEventListener('click', function () { pausedBy.user = !pausedBy.user; updatePause(); });
+
+      // Cuando la persona desliza con el dedo, sincroniza los puntitos al terminar
+      let scrollTimer;
+      track.addEventListener('scroll', function () {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(function () {
+          const current = Math.round(track.scrollLeft / track.clientWidth);
+          if (current !== index) { index = current; render(); }
+        }, 120);
+      }, { passive: true });
+
+      // Pausas
+      root.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { pausedBy.hover = true; updatePause(); } });
+      root.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { pausedBy.hover = false; updatePause(); } });
+      track.addEventListener('touchstart', function () { pausedBy.touch = true; updatePause(); }, { passive: true });
+      track.addEventListener('touchend', function () {
+        setTimeout(function () { pausedBy.touch = false; updatePause(); render(); }, 400);
+      }, { passive: true });
+      root.addEventListener('focusin', function (e) {
+        if (e.target.matches(':focus-visible')) { pausedBy.keyboard = true; updatePause(); }
+      });
+      root.addEventListener('focusout', function (e) {
+        if (!root.contains(e.relatedTarget)) { pausedBy.keyboard = false; updatePause(); }
+      });
+      root.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); goTo(index + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(index - 1); }
+      });
+      document.addEventListener('visibilitychange', function () { pausedBy.hidden = document.hidden; updatePause(); });
+
+      // Si cambia el ancho de la pantalla, se queda en la misma oferta
+      window.addEventListener('resize', function () { track.scrollTo({ left: index * track.clientWidth, behavior: 'auto' }); });
+
+      updatePause();
+      render();
+    })();
   </script>
 
 

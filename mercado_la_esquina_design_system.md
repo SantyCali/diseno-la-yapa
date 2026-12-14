@@ -1,11 +1,11 @@
 ---
-name: "Mercado La Esquina"
+name: "La Yapa"
 description: "Sistema de diseño mobile-first para un mercado de barrio argentino moderno, fresco y cercano."
 ---
 
 ## Overview
 
-**Mercado La Esquina** es una web app (PWA) de compras para un comercio de barrio en Argentina con cuatro rubros: Verdulería, Fiambrería, Almacén e Higiene/Limpieza. La estética combina la calidez y cercanía de un mercado de confianza con la agilidad visual de las apps de pedidos modernas (estilo supermercado online y plataformas B2B como BEES): tarjetas de producto limpias con foto protagonista, precio bien visible, unidad de venta clara y botón rápido de agregado (`+`).
+**La Yapa** es una web app (PWA) de compras para un comercio de barrio en Argentina con cuatro rubros: Verdulería, Fiambrería, Almacén e Higiene/Limpieza. La estética combina la calidez y cercanía de un mercado de confianza con la agilidad visual de las apps de pedidos modernas (estilo supermercado online y plataformas B2B como BEES): tarjetas de producto limpias con foto protagonista, precio bien visible, unidad de venta clara y botón rápido de agregado (`+`).
 
 La dirección visual apuesta por **Modernismo Cálido y Funcional**: fondo claro luminoso, mucho aire entre secciones, bordes redondeados generosos y jerarquía tipográfica sans-serif de alta legibilidad para compras rápidas desde el celular.
 

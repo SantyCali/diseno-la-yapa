@@ -1,0 +1,73 @@
+/*
+  Efecto al cambiar de pantalla (La Yapa)
+
+  - Al avanzar (ej. Inicio → Detalle → Carrito) la pantalla nueva entra desde la derecha;
+    al volver, entra desde la izquierda.
+  - El encabezado (con la franja roja) y la barra de abajo no se mueven: solo cambian suave.
+  - Al tocar el jamón en Inicio o Categorías, su foto "se abre" y se agranda hasta el detalle.
+
+  Funciona en Chrome, Edge y Safari 18.2 o más nuevo. En otros navegadores las
+  pantallas cambian como siempre, sin error.
+*/
+
+@view-transition {
+  navigation: auto;
+}
+
+/* Partes que se quedan quietas entre pantallas */
+header.sticky { view-transition-name: encabezado; }
+nav[aria-label="Navegación principal"] { view-transition-name: barra-inferior; }
+
+/* Contenido: sale rápido y la pantalla nueva entra deslizando */
+::view-transition-old(root) {
+  animation: 160ms cubic-bezier(0.3, 0, 1, 1) both vt-salir-izq;
+}
+::view-transition-new(root) {
+  animation: 360ms cubic-bezier(0.2, 0, 0, 1) 60ms both vt-entrar-der;
+}
+html:active-view-transition-type(atras)::view-transition-old(root) {
+  animation-name: vt-salir-der;
+}
+html:active-view-transition-type(atras)::view-transition-new(root) {
+  animation-name: vt-entrar-izq;
+}
+
+/* Encabezado y barra: fundido corto en el lugar */
+::view-transition-group(encabezado),
+::view-transition-group(barra-inferior) {
+  animation-duration: 280ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+::view-transition-old(encabezado),
+::view-transition-new(encabezado),
+::view-transition-old(barra-inferior),
+::view-transition-new(barra-inferior) {
+  animation-duration: 200ms;
+}
+
+/* Foto del producto que se agranda */
+::view-transition-group(foto-producto) {
+  animation-duration: 440ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  border-radius: 16px;
+  overflow: hidden;
+}
+::view-transition-old(foto-producto),
+::view-transition-new(foto-producto) {
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes vt-salir-izq { to { opacity: 0; transform: translateX(-32px); } }
+@keyframes vt-salir-der { to { opacity: 0; transform: translateX(32px); } }
+@keyframes vt-entrar-der { from { opacity: 0; transform: translateX(40px); } }
+@keyframes vt-entrar-izq { from { opacity: 0; transform: translateX(-40px); } }
+
+/* Si la persona pidió menos movimiento en su compu o celular, no se anima */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

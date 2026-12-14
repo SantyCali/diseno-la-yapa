@@ -10,65 +10,65 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'promo-orange': '#EA6B19',
-        'promo-tint': '#FFEDE6',
-        'fresh-tint': '#E8F4E7',
+        'promo-orange': '#D32F2F',
+        'promo-tint': '#FDECEC',
+        'fresh-tint': '#EEF0F2',
         'success': '#167943',
         'on-success': '#FFFFFF',
-        'light-primary': '#005E31',
+        'light-primary': '#2B2E34',
         'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#167943',
+        'light-primary-container': '#45494F',
         'light-on-primary-container': '#FFFFFF',
-        'light-secondary': '#9E4200',
+        'light-secondary': '#C62828',
         'light-on-secondary': '#FFFFFF',
-        'light-secondary-container': '#FFDBCB',
-        'light-on-secondary-container': '#552000',
-        'light-tertiary': '#8B3440',
+        'light-secondary-container': '#FFDAD6',
+        'light-on-secondary-container': '#5C0A0F',
+        'light-tertiary': '#2E7D32',
         'light-on-tertiary': '#FFFFFF',
         'light-error': '#BA1A1A',
         'light-on-error': '#FFFFFF',
         'light-error-container': '#FFDAD6',
         'light-on-error-container': '#93000A',
-        'light-background': '#F8FAF7',
-        'light-on-background': '#191C1B',
-        'light-surface': '#F8FAF7',
+        'light-background': '#F7F7F8',
+        'light-on-background': '#1B1C1F',
+        'light-surface': '#F7F7F8',
         'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F2F4F1',
-        'light-surface-container': '#ECEEEB',
-        'light-surface-container-high': '#E7E9E6',
-        'light-surface-container-highest': '#E1E3E0',
-        'light-on-surface': '#191C1B',
-        'light-surface-variant': '#DAE6D9',
-        'light-on-surface-variant': '#3F4940',
-        'light-outline': '#6F7A6F',
-        'light-outline-variant': '#BECABD',
-        'dark-primary': '#7FDA99',
-        'dark-on-primary': '#00391B',
-        'dark-primary-container': '#167943',
+        'light-surface-container-low': '#F1F2F4',
+        'light-surface-container': '#EBECEF',
+        'light-surface-container-high': '#E5E7EA',
+        'light-surface-container-highest': '#DFE1E5',
+        'light-on-surface': '#1B1C1F',
+        'light-surface-variant': '#E2E4E8',
+        'light-on-surface-variant': '#45484E',
+        'light-outline': '#73777F',
+        'light-outline-variant': '#C4C7CD',
+        'dark-primary': '#E3E5E8',
+        'dark-on-primary': '#2B2E34',
+        'dark-primary-container': '#45494F',
         'dark-on-primary-container': '#FFFFFF',
-        'dark-secondary': '#FFB691',
-        'dark-on-secondary': '#552000',
-        'dark-secondary-container': '#9E4200',
-        'dark-on-secondary-container': '#FFDBCB',
-        'dark-tertiary': '#FFB2B8',
-        'dark-on-tertiary': '#5F1221',
+        'dark-secondary': '#FFB4AB',
+        'dark-on-secondary': '#690005',
+        'dark-secondary-container': '#9C1C1C',
+        'dark-on-secondary-container': '#FFDAD6',
+        'dark-tertiary': '#8FD694',
+        'dark-on-tertiary': '#00390F',
         'dark-error': '#FFB4AB',
         'dark-on-error': '#690005',
         'dark-error-container': '#93000A',
         'dark-on-error-container': '#FFDAD6',
-        'dark-background': '#111413',
-        'dark-on-background': '#E1E3E0',
-        'dark-surface': '#111413',
-        'dark-surface-container-lowest': '#0C0F0E',
-        'dark-surface-container-low': '#191C1B',
-        'dark-surface-container': '#1D201F',
-        'dark-surface-container-high': '#272B29',
-        'dark-surface-container-highest': '#323534',
-        'dark-on-surface': '#E1E3E0',
-        'dark-surface-variant': '#3F4940',
-        'dark-on-surface-variant': '#BECABD',
-        'dark-outline': '#889488',
-        'dark-outline-variant': '#3F4940',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E3E6',
+        'dark-surface': '#121316',
+        'dark-surface-container-lowest': '#0D0E10',
+        'dark-surface-container-low': '#1B1C1F',
+        'dark-surface-container': '#1F2023',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343538',
+        'dark-on-surface': '#E3E3E6',
+        'dark-surface-variant': '#45484E',
+        'dark-on-surface-variant': '#C4C7CD',
+        'dark-outline': '#8E9199',
+        'dark-outline-variant': '#45484E',
       },
       borderRadius: {
         'sm': '8px',
@@ -142,7 +142,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div class="min-h-[884px] max-w-md md:max-w-5xl mx-auto bg-light-surface flex flex-col pb-24 md:pb-12" data-stitch-vh="min-h-[884px]===min-h-screen">
 
     <!-- Header -->
-    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant/40 px-page-margin md:px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-md">
+    <header class="sticky top-0 z-30 bg-light-surface border-t-4 border-t-light-secondary border-b border-light-outline-variant/40 px-page-margin md:px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-md">
       <div class="flex flex-col">
         <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Mis pedidos</h1>
         <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Pedido #ML-1042</span>
@@ -177,7 +177,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-col gap-0.5">
             <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">¡Pedido confirmado!</span>
             <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Llega hoy entre 18:00 y 19:30 hs</h2>
-            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Av. Córdoba 4185, Piso 4 B</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Av. del Sol 850, Depto 4 B</p>
           </div>
         </section>
 
@@ -196,7 +196,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section aria-labelledby="estado-heading" class="md:col-span-7 bg-light-surface-container-lowest rounded-md border border-light-outline-variant/50 p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
         <div class="flex items-center justify-between">
           <h2 id="estado-heading" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Estado del pedido</h2>
-          <span data-design-text-token="label-md" class="px-gutter-sm py-0.5 rounded-full bg-promo-tint text-light-secondary font-label text-label-md">En camino</span>
+          <span data-design-text-token="label-md" class="px-gutter-sm py-0.5 rounded-full bg-light-tertiary/10 text-light-tertiary font-label text-label-md">En camino</span>
         </div>
 
         <ol class="flex flex-col gap-gutter-lg relative">
@@ -230,13 +230,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <!-- Paso 3: Listo para retirar / En camino (Activo) -->
           <li class="flex items-start gap-gutter-md">
-            <div class="w-8 h-8 rounded-full bg-promo-orange text-light-on-primary flex items-center justify-center shrink-0 ring-4 ring-promo-tint">
+            <div class="w-8 h-8 rounded-full bg-light-tertiary text-light-on-tertiary flex items-center justify-center shrink-0 ring-4 ring-light-tertiary/15">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
             </div>
             <div class="flex-1 flex flex-col">
               <div class="flex items-center justify-between">
-                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-secondary">En camino / Listo para retirar</span>
-                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">18:10 hs</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-tertiary">En camino / Listo para retirar</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tertiary tabular-nums">18:10 hs</span>
               </div>
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Nuestro repartidor salió hacia tu domicilio.</p>
             </div>

@@ -6,6 +6,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "http.server", "5510"],
       "port": 5510
+    },
+    {
+      "name": "la-yapa-app",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["../la-yapa-app/node_modules/expo/bin/cli", "start", "../la-yapa-app", "--web", "--port", "8090"],
+      "port": 8090
     }
   ]
 }

@@ -141,6 +141,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
   <link rel="stylesheet" href="../transiciones.css">
   <script src="../transiciones.js"></script>
+  <script src="../comun.js" defer></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[884px] max-w-md md:max-w-6xl mx-auto bg-light-surface flex flex-col pb-24 md:pb-12" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -169,7 +170,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex items-center gap-gutter-sm">
           <a href="../4._carrito/code.html" class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-fresh-tint border border-light-primary/30 text-light-primary font-label text-label-md hover:bg-light-surface-variant">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span>
-            <span data-design-text-token="label-md" class="tabular-nums">Carrito (3)</span>
+            <span data-carrito-cantidad="texto" data-design-text-token="label-md" class="tabular-nums">Carrito (3)</span>
           </a>
           <a href="../7._notificaciones/code.html" aria-label="Notificaciones" class="relative w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 flex items-center justify-center text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
@@ -180,24 +181,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Rubros Selector -->
       <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
-        <button type="button" onclick="selectRubro(&#39;verduleria&#39;, this)" class="rubro-tab px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md shrink-0">Verdulería</button>
-        <button type="button" onclick="selectRubro(&#39;fiambreria&#39;, this)" class="rubro-tab px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">Fiambrería</button>
-        <button type="button" onclick="selectRubro(&#39;almacen&#39;, this)" class="rubro-tab px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">Almacén</button>
-        <button type="button" onclick="selectRubro(&#39;limpieza&#39;, this)" class="rubro-tab px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">Higiene / Limpieza</button>
+        <button type="button" onclick="selectRubro(&#39;todos&#39;, this)" aria-pressed="true" class="rubro-tab px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md shrink-0">Todos</button>
+        <button type="button" onclick="selectRubro(&#39;verduleria&#39;, this)" aria-pressed="false" class="rubro-tab px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">Verdulería</button>
+        <button type="button" onclick="selectRubro(&#39;fiambreria&#39;, this)" aria-pressed="false" class="rubro-tab px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">Fiambrería</button>
+        <button type="button" onclick="selectRubro(&#39;almacen&#39;, this)" aria-pressed="false" class="rubro-tab px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">Almacén</button>
+        <button type="button" onclick="selectRubro(&#39;limpieza&#39;, this)" aria-pressed="false" class="rubro-tab px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">Higiene / Limpieza</button>
       </div>
 
       <!-- Filtros por subcategoría en chips horizontales -->
       <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar" role="group" aria-label="Filtros de subcategoría">
-        <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-fresh-tint text-light-primary border border-light-primary/30 font-label text-label-md shrink-0">
+        <button data-chip-rubro="todos" data-chip-sub="todos" onclick="selectSub(this)" data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-fresh-tint text-light-primary border border-light-primary/30 font-label text-label-md shrink-0">
           <span data-design-text-token="label-md">Todos</span>
         </button>
-        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">
+        <button data-chip-rubro="verduleria" data-chip-sub="frutas" onclick="selectSub(this)" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">
           <span data-design-text-token="label-md">Frutas</span>
         </button>
-        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">
+        <button data-chip-rubro="verduleria" data-chip-sub="verduras" onclick="selectSub(this)" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">
           <span data-design-text-token="label-md">Verduras de estación</span>
         </button>
-        <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">
+        <button data-chip-rubro="fiambreria" data-chip-sub="fiambres" onclick="selectSub(this)" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">
           <span data-design-text-token="label-md">Fiambres al peso</span>
         </button>
       </div>
@@ -206,16 +208,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Main Content: Grilla de productos con unidad de venta y selector de cantidad -->
     <main class="flex-1 px-page-margin md:px-gutter-xl pt-gutter-lg flex flex-col gap-gutter-lg">
       <div class="flex items-center justify-between">
-        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mostrando 6 productos disponibles</p>
+        <p id="cantidad-mostrada" aria-live="polite" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mostrando 6 productos</p>
         <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary flex items-center gap-1">
           <span class="material-symbols-outlined text-[16px]" aria-hidden="true">sort</span>
           Destacados
         </span>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter-md items-stretch">
+      <div id="grilla-productos" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter-md items-stretch">
         <!-- Item 1: kg con selector activo -->
-        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/50 p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+        <article data-rubro="verduleria" data-sub="verduras" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/50 p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
           <div>
             <div class="relative rounded-DEFAULT overflow-hidden aspect-square mb-gutter-sm">
               <a href="../3._detalle_de_producto/code.html" class="block w-full h-full">
@@ -243,7 +245,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </article>
 
         <!-- Item 2: 100g para fiambrería -->
-        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/50 p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+        <article data-rubro="fiambreria" data-sub="fiambres" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/50 p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
           <div>
             <div class="relative rounded-DEFAULT overflow-hidden aspect-square mb-gutter-sm">
               <a href="../3._detalle_de_producto/code.html" class="block w-full h-full">
@@ -270,7 +272,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </article>
 
         <!-- Item 3: unidad -->
-        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/50 p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+        <article data-rubro="verduleria" data-sub="frutas" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/50 p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
           <div>
             <div class="relative rounded-DEFAULT overflow-hidden aspect-square mb-gutter-sm">
               <a href="../3._detalle_de_producto/code.html" class="block w-full h-full">
@@ -284,14 +286,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <footer class="flex items-center justify-between pt-gutter-xs">
             <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">$ 1.250 <span class="font-body text-body-sm text-light-on-surface-variant">/ un.</span></span>
-            <button type="button" aria-label="Sumar Palta Hass" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
+            <button type="button" aria-label="Sumar Palta Hass" data-agregar="Palta Hass" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
             </button>
           </footer>
         </article>
 
         <!-- Item 4: kg -->
-        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/50 p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+        <article data-rubro="verduleria" data-sub="frutas" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/50 p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
           <div>
             <div class="relative rounded-DEFAULT overflow-hidden aspect-square mb-gutter-sm">
               <a href="../3._detalle_de_producto/code.html" class="block w-full h-full">
@@ -305,14 +307,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <footer class="flex items-center justify-between pt-gutter-xs">
             <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">$ 2.150 <span class="font-body text-body-sm text-light-on-surface-variant">/ kg</span></span>
-            <button type="button" aria-label="Sumar Banana Ecuador" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
+            <button type="button" aria-label="Sumar Banana Ecuador" data-agregar="Banana Ecuador" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
             </button>
           </footer>
         </article>
 
         <!-- Item 5: 100g -->
-        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/50 p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+        <article data-rubro="fiambreria" data-sub="fiambres" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/50 p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
           <div>
             <div class="relative rounded-DEFAULT overflow-hidden aspect-square mb-gutter-sm">
               <a href="../3._detalle_de_producto/code.html" class="block w-full h-full">
@@ -326,14 +328,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <footer class="flex items-center justify-between pt-gutter-xs">
             <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">$ 1.480 <span class="font-body text-body-sm text-light-on-surface-variant">/ 100g</span></span>
-            <button type="button" aria-label="Sumar Queso Tybo" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
+            <button type="button" aria-label="Sumar Queso Tybo" data-agregar="Queso Tybo" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
             </button>
           </footer>
         </article>
 
         <!-- Item 6: unidad limpieza -->
-        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/50 p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+        <article data-rubro="limpieza" data-sub="limpieza" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/50 p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
           <div>
             <div class="relative rounded-DEFAULT overflow-hidden aspect-square mb-gutter-sm">
               <a href="../3._detalle_de_producto/code.html" class="block w-full h-full">
@@ -347,12 +349,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <footer class="flex items-center justify-between pt-gutter-xs">
             <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">$ 2.690 <span class="font-body text-body-sm text-light-on-surface-variant">/ un.</span></span>
-            <button type="button" aria-label="Sumar Detergente" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
+            <button type="button" aria-label="Sumar Detergente" data-agregar="Detergente" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
               <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
             </button>
           </footer>
         </article>
       </div>
+      <!-- Rubro sin productos cargados -->
+      <div id="rubro-vacio" hidden class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/50 p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[40px] text-light-on-surface-variant" aria-hidden="true">inventory_2</span>
+        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Muy pronto vas a ver acá los productos <span data-rubro-nombre></span></h2>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mientras tanto, mirá lo que tenemos en los otros rubros.</p>
+        <button type="button" onclick="selectRubro('todos', document.querySelector('.rubro-tab'))" class="mt-gutter-xs inline-flex items-center gap-1 px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container">Ver todos los productos</button>
+      </div>
+
     </main>
 
     <!-- Bottom Navigation Shell (Mobile) -->
@@ -373,7 +383,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <li>
           <a href="../4._carrito/code.html" class="relative flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary">
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_cart</span>
-            <span data-design-text-token="label-sm" class="absolute top-0 right-3 min-w-4 h-4 px-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+            <span data-carrito-cantidad="numero" data-design-text-token="label-sm" class="absolute top-0 right-3 min-w-4 h-4 px-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
             <span data-design-text-token="label-sm" class="font-label text-label-sm">Carrito</span>
           </a>
         </li>
@@ -395,12 +405,54 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
+    // Filtros: el rubro elegido muestra solo sus productos y sus subcategorías.
+    const CHIP_ON = 'inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-fresh-tint text-light-primary border border-light-primary/30 font-label text-label-md shrink-0';
+    const CHIP_OFF = 'inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0';
+    const NOMBRES = { todos: '', verduleria: 'de Verdulería', fiambreria: 'de Fiambrería', almacen: 'de Almacén', limpieza: 'de Higiene / Limpieza' };
+    let rubroActual = 'todos';
+    let subActual = 'todos';
+
+    function aplicarFiltros() {
+      let visibles = 0;
+      document.querySelectorAll('#grilla-productos > article').forEach(function (card) {
+        const ok = (rubroActual === 'todos' || card.dataset.rubro === rubroActual) &&
+                   (subActual === 'todos' || card.dataset.sub === subActual);
+        card.hidden = !ok;
+        if (ok) visibles++;
+      });
+      document.querySelectorAll('[data-chip-rubro]').forEach(function (chip) {
+        const r = chip.dataset.chipRubro;
+        chip.hidden = !(r === 'todos' || rubroActual === 'todos' || r === rubroActual);
+        const activo = chip.dataset.chipSub === subActual;
+        chip.className = activo ? CHIP_ON : CHIP_OFF;
+        chip.setAttribute('aria-pressed', String(activo));
+      });
+      // Si el rubro no tiene subcategorías, no tiene sentido mostrar "Todos" solo
+      const conSub = document.querySelectorAll('[data-chip-rubro]:not([data-chip-sub="todos"]):not([hidden])').length;
+      document.querySelector('[data-chip-sub="todos"]').hidden = conSub === 0;
+      document.getElementById('cantidad-mostrada').textContent = visibles === 1 ? 'Mostrando 1 producto' : 'Mostrando ' + visibles + ' productos';
+      const vacio = document.getElementById('rubro-vacio');
+      vacio.hidden = visibles > 0;
+      vacio.querySelector('[data-rubro-nombre]').textContent = NOMBRES[rubroActual] || '';
+    }
+
     function selectRubro(id, el) {
+      rubroActual = id;
+      subActual = 'todos';
       document.querySelectorAll('.rubro-tab').forEach(btn => {
         btn.className = 'rubro-tab px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0';
+        btn.setAttribute('aria-pressed', 'false');
       });
       el.className = 'rubro-tab px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md shrink-0';
+      el.setAttribute('aria-pressed', 'true');
+      aplicarFiltros();
     }
+
+    function selectSub(el) {
+      subActual = el.dataset.chipSub;
+      aplicarFiltros();
+    }
+
     function updateQty(btn, delta, unit = ' kg') {
       const span = btn.parentElement.querySelector('.qty-val');
       const current = parseInt(span.textContent, 10) || 1;

@@ -140,19 +140,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <link rel="expect" href="#foto-producto" blocking="render">
   <link rel="stylesheet" href="../transiciones.css">
   <script src="../transiciones.js"></script>
+  <script src="../comun.js" defer></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[884px] max-w-md md:max-w-5xl mx-auto bg-light-surface flex flex-col pb-28 md:pb-12" data-stitch-vh="min-h-[884px]===min-h-screen">
 
     <!-- Contextual Header -->
     <header class="sticky top-0 z-30 bg-light-surface border-t-4 border-t-light-secondary border-b border-light-outline-variant/40 px-page-margin md:px-gutter-xl py-gutter-md flex items-center justify-between">
-      <a href="../2._categor_as/code.html" aria-label="Volver a categorías" class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 flex items-center justify-center text-light-on-surface hover:border-light-primary">
+      <a href="../2._categor_as/code.html" data-volver aria-label="Volver" class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 flex items-center justify-center text-light-on-surface hover:border-light-primary">
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
       </a>
       <h1 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Detalle de producto</h1>
       <a href="../4._carrito/code.html" aria-label="Ir al carrito" class="relative w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 flex items-center justify-center text-light-on-surface hover:border-light-primary">
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart</span>
-        <span data-design-text-token="label-sm" class="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+        <span data-carrito-cantidad="numero" data-design-text-token="label-sm" class="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
       </a>
     </header>
 
@@ -196,7 +197,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
 
           <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant/40">
-            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cantidad de bandejas</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">¿Cuántos paquetes?</span>
             <div class="flex items-center gap-gutter-md">
               <button type="button" aria-label="Restar bandeja" onclick="changePacks(-1)" class="w-9 h-9 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface flex items-center justify-center">
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
@@ -214,7 +215,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
             <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Aclaración para quien arma tu pedido</span>
             <textarea rows="2" placeholder="Ej: El jamón bien finito, separado en fetas..." class="w-full px-gutter-md py-gutter-md rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant/75 focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
-            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Opcional · Ideal para indicar punto de madurez o grosor del corte.</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Opcional · Por ejemplo, el grosor del corte o si lo querés separado en fetas.</span>
           </label>
         </section>
 

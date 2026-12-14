@@ -139,13 +139,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
   <link rel="stylesheet" href="../transiciones.css">
   <script src="../transiciones.js"></script>
+  <script src="../comun.js" defer></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[884px] max-w-md md:max-w-5xl mx-auto bg-light-surface flex flex-col pb-28 md:pb-12" data-stitch-vh="min-h-[884px]===min-h-screen">
 
     <!-- Task Flow Header -->
     <header class="sticky top-0 z-30 bg-light-surface border-t-4 border-t-light-secondary border-b border-light-outline-variant/40 px-page-margin md:px-gutter-xl py-gutter-md flex items-center gap-gutter-md">
-      <a href="../4._carrito/code.html" aria-label="Volver al carrito" class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 flex items-center justify-center text-light-on-surface hover:border-light-primary">
+      <a href="../4._carrito/code.html" data-volver aria-label="Volver al carrito" class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 flex items-center justify-center text-light-on-surface hover:border-light-primary">
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
       </a>
       <div class="flex flex-col">
@@ -163,7 +164,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h2 id="entrega-heading" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">¿Cómo recibís tu pedido?</h2>
 
           <div class="grid grid-cols-2 gap-gutter-sm" role="radiogroup" aria-label="Modalidad de entrega">
-            <button type="button" id="opt-retiro" onclick="setDelivery(&#39;retiro&#39;)" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-left flex flex-col gap-1">
+            <button type="button" role="radio" aria-checked="false" id="opt-retiro" onclick="setDelivery(&#39;retiro&#39;)" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-left flex flex-col gap-1">
               <div class="flex items-center justify-between">
                 <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">storefront</span>
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Gratis</span>
@@ -172,7 +173,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Listo en 30 min</span>
             </button>
 
-            <button type="button" id="opt-envio" onclick="setDelivery(&#39;envio&#39;)" class="p-gutter-md rounded-md bg-fresh-tint border-2 border-light-primary text-left flex flex-col gap-1">
+            <button type="button" role="radio" aria-checked="true" id="opt-envio" onclick="setDelivery(&#39;envio&#39;)" class="p-gutter-md rounded-md bg-fresh-tint border-2 border-light-primary text-left flex flex-col gap-1">
               <div class="flex items-center justify-between">
                 <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">local_shipping</span>
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">$ 1.200</span>
@@ -180,6 +181,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Envío a domicilio</span>
               <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">En tu franja horaria</span>
             </button>
+          </div>
+
+          <!-- Datos del local (aparece al elegir Retiro en el local) -->
+          <div id="pickup-details" hidden class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/50 p-gutter-lg flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary text-[20px] mt-0.5" aria-hidden="true">storefront</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Retirás en La Yapa · Carlos Gardel 371</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Merlo, San Luis · Te avisamos cuando esté listo</span>
+              </div>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=La+Yapa+Carlos+Gardel+371+Merlo+San+Luis" target="_blank" rel="noopener" data-design-text-token="label-md" class="font-label text-label-md text-light-primary shrink-0 inline-flex items-center gap-1">Cómo llegar<span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span></a>
           </div>
 
           <!-- Dirección y Franja Horaria -->
@@ -247,7 +260,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </span>
                 <span class="flex flex-col">
                   <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Transferencia bancaria</span>
-                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Alias: mercado.esquina.mp</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Te pasamos el alias al confirmar</span>
                 </span>
               </span>
               <input type="radio" name="pago" class="text-light-primary focus:ring-light-primary">
@@ -277,7 +290,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">$ 9.440</span>
         </div>
         <div class="flex items-center justify-between">
-          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Envío a domicilio</span>
+          <span id="shipping-label" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Envío a domicilio</span>
           <span id="shipping-cost" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">$ 1.200</span>
         </div>
         <div class="border-t border-light-outline-variant/50 pt-gutter-sm flex items-center justify-between">
@@ -314,12 +327,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         retiro.className = 'p-gutter-md rounded-md bg-fresh-tint border-2 border-light-primary text-left flex flex-col gap-1';
         envio.className = 'p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-left flex flex-col gap-1';
         details.setAttribute('hidden', '');
+        document.getElementById('pickup-details').removeAttribute('hidden');
+        document.getElementById('shipping-label').textContent = 'Retiro en el local';
+        retiro.setAttribute('aria-checked', 'true');
+        envio.setAttribute('aria-checked', 'false');
         shippingCost.textContent = 'Gratis';
         total.textContent = '$ 9.440';
       } else {
         envio.className = 'p-gutter-md rounded-md bg-fresh-tint border-2 border-light-primary text-left flex flex-col gap-1';
         retiro.className = 'p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-left flex flex-col gap-1';
         details.removeAttribute('hidden');
+        document.getElementById('pickup-details').setAttribute('hidden', '');
+        document.getElementById('shipping-label').textContent = 'Envío a domicilio';
+        retiro.setAttribute('aria-checked', 'false');
+        envio.setAttribute('aria-checked', 'true');
         shippingCost.textContent = '$ 1.200';
         total.textContent = '$ 10.640';
       }

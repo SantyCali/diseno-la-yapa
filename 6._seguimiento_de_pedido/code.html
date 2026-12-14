@@ -139,6 +139,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
   <link rel="stylesheet" href="../transiciones.css">
   <script src="../transiciones.js"></script>
+  <script src="../comun.js" defer></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[884px] max-w-md md:max-w-5xl mx-auto bg-light-surface flex flex-col pb-24 md:pb-12" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -147,7 +148,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="sticky top-0 z-30 bg-light-surface border-t-4 border-t-light-secondary border-b border-light-outline-variant/40 px-page-margin md:px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-md">
       <div class="flex flex-col">
         <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Mis pedidos</h1>
-        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Pedido #ML-1042</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Pedido #LY-1042</span>
       </div>
       <nav aria-label="Navegación de escritorio" class="hidden md:flex items-center gap-gutter-lg">
         <a href="../1._inicio_mercado_la_esquina/code.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary">Inicio</a>
@@ -158,7 +159,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="flex items-center gap-gutter-sm">
         <a href="../4._carrito/code.html" class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-fresh-tint border border-light-primary/30 text-light-primary font-label text-label-md hover:bg-light-surface-variant">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span>
-          <span data-design-text-token="label-md" class="tabular-nums">Carrito (3)</span>
+          <span data-carrito-cantidad="texto" data-design-text-token="label-md" class="tabular-nums">Carrito (3)</span>
         </a>
         <a href="../7._notificaciones/code.html" aria-label="Notificaciones" class="relative w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 flex items-center justify-center text-light-on-surface hover:border-light-primary">
           <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
@@ -186,7 +187,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Detalle resumido -->
         <section class="bg-light-surface-container-lowest rounded-md border border-light-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-sm">
           <div class="flex items-center justify-between">
-            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Detalle del pedido #ML-1042</h3>
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Detalle del pedido #LY-1042</h3>
             <span data-design-text-token="title-sm" class="font-headline text-title-sm text-light-primary tabular-nums">$ 10.640</span>
           </div>
           <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">1 kg Tomate redondo · 200g Jamón cocido natural · 1 un. Yerba mate suave 1 kg</p>
@@ -230,14 +231,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </li>
 
-          <!-- Paso 3: Listo para retirar / En camino (Activo) -->
+          <!-- Paso 3: En camino (Activo) -->
           <li class="flex items-start gap-gutter-md">
             <div class="w-8 h-8 rounded-full bg-light-tertiary text-light-on-tertiary flex items-center justify-center shrink-0 ring-4 ring-light-tertiary/15">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
             </div>
             <div class="flex-1 flex flex-col">
               <div class="flex items-center justify-between">
-                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-tertiary">En camino / Listo para retirar</span>
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-tertiary">En camino</span>
                 <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tertiary tabular-nums">18:10 hs</span>
               </div>
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Nuestro repartidor salió hacia tu domicilio.</p>
@@ -277,7 +278,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <li>
           <a href="../4._carrito/code.html" class="relative flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary">
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_cart</span>
-            <span data-design-text-token="label-sm" class="absolute top-0 right-3 min-w-4 h-4 px-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+            <span data-carrito-cantidad="numero" data-design-text-token="label-sm" class="absolute top-0 right-3 min-w-4 h-4 px-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
             <span data-design-text-token="label-sm" class="font-label text-label-sm">Carrito</span>
           </a>
         </li>

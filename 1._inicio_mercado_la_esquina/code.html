@@ -151,6 +151,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </style>
   <link rel="stylesheet" href="../transiciones.css">
   <script src="../transiciones.js"></script>
+  <script src="../comun.js" defer></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[884px] max-w-md md:max-w-6xl mx-auto bg-light-surface flex flex-col pb-24 md:pb-12" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -182,7 +183,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex items-center gap-gutter-sm">
           <a href="../4._carrito/code.html" class="hidden md:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-fresh-tint border border-light-primary/30 text-light-primary font-label text-label-md hover:bg-light-surface-variant">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span>
-            <span data-design-text-token="label-md" class="tabular-nums">Carrito (3)</span>
+            <span data-carrito-cantidad="texto" data-design-text-token="label-md" class="tabular-nums">Carrito (3)</span>
           </a>
           <a href="../7._notificaciones/code.html" aria-label="Notificaciones" class="relative w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/60 flex items-center justify-center text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">notifications</span>
@@ -235,7 +236,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-secondary/90">200 g de cada uno, feteado en el momento.</p>
               <div class="mt-gutter-xs flex flex-wrap items-center gap-gutter-md">
                 <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-secondary tabular-nums">$ 5.400</span>
-                <button type="button" onclick="incrementCart()" data-design-text-token="label-md" class="inline-flex items-center gap-1 pl-gutter-sm pr-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-secondary font-label text-label-md hover:bg-promo-tint active:scale-95 transition duration-state-change">
+                <button type="button" data-agregar="el combo Jamón + Queso Tybo" data-design-text-token="label-md" class="inline-flex items-center gap-1 pl-gutter-sm pr-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest text-light-secondary font-label text-label-md hover:bg-promo-tint active:scale-95 transition duration-state-change">
                   <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>Lo quiero
                 </button>
               </div>
@@ -361,7 +362,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant line-through tabular-nums">$ 2.360</span>
                 <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">$ 1.890</span>
               </div>
-              <button type="button" aria-label="Sumar Tomate redondo" onclick="incrementCart()" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
+              <button type="button" aria-label="Sumar Tomate redondo" data-agregar="Tomate redondo" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
               </button>
             </footer>
@@ -386,7 +387,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant line-through tabular-nums">$ 1.940</span>
                 <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">$ 1.650</span>
               </div>
-              <button type="button" aria-label="Sumar Jamón cocido natural" onclick="incrementCart()" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
+              <button type="button" aria-label="Sumar Jamón cocido natural" data-agregar="Jamón cocido natural" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
               </button>
             </footer>
@@ -417,7 +418,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <footer class="flex items-center justify-between pt-gutter-xs">
               <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">$ 1.250</span>
-              <button type="button" aria-label="Sumar Palta Hass" onclick="incrementCart()" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
+              <button type="button" aria-label="Sumar Palta Hass" data-agregar="Palta Hass" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
               </button>
             </footer>
@@ -438,7 +439,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <footer class="flex items-center justify-between pt-gutter-xs">
               <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">$ 4.250</span>
-              <button type="button" aria-label="Sumar Yerba mate suave" onclick="incrementCart()" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
+              <button type="button" aria-label="Sumar Yerba mate suave" data-agregar="Yerba mate suave" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change">
                 <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
               </button>
             </footer>
@@ -466,7 +467,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <li>
           <a href="../4._carrito/code.html" class="relative flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary">
             <span class="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_cart</span>
-            <span id="cart-badge" data-design-text-token="label-sm" class="absolute top-0 right-3 min-w-4 h-4 px-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+            <span data-carrito-cantidad="numero" id="cart-badge" data-design-text-token="label-sm" class="absolute top-0 right-3 min-w-4 h-4 px-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
             <span data-design-text-token="label-sm" class="font-label text-label-sm">Carrito</span>
           </a>
         </li>
@@ -488,13 +489,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    let cartCount = 3;
-    function incrementCart() {
-      cartCount += 1;
-      const badge = document.getElementById('cart-badge');
-      if (badge) badge.textContent = String(cartCount);
-    }
-
     // Carrusel de ofertas.
     // Pasa solo: cuando la barrita del puntito activo termina de llenarse, salta a la siguiente.
     // Se pausa con el mouse encima, al navegar con teclado, al tocarlo con el dedo,
